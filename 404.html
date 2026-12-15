@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <base href="/ogrenci-bilgi-sistemi/">
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Öğrenci Bilgi Sistemi</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <meta name="description" content="Derslerinizi ve kredilerinizi görüntüleyin, ders ekleyin ve ders adıyla arama yapın." />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <script>
+      if ("serviceWorker" in navigator && location.pathname.startsWith("/ogrenci-bilgi-sistemi/")) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(console.error));
+      }
+    </script>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/ogrenci-bilgi-sistemi/favicon.ico"/><link rel="preload" href="/ogrenci-bilgi-sistemi/_expo/static/css/animated-icon.module-eec65aa47fc61787231f45ae14d688f6.css" as="style">
+<link rel="stylesheet" href="/ogrenci-bilgi-sistemi/_expo/static/css/animated-icon.module-eec65aa47fc61787231f45ae14d688f6.css"></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript>
+      Uygulamayı açmak için JavaScript’i etkinleştirin.
+    </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/ogrenci-bilgi-sistemi/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/ogrenci-bilgi-sistemi/_expo/static/js/web/__common-fad5144e3707b8ca0395c3f0d6a4c0a1.js" defer></script><script src="/ogrenci-bilgi-sistemi/_expo/static/js/web/entry-fbdd8c89cea2a3632935a5d197202f24.js" defer></script>
+</body>
+</html>

@@ -6,7 +6,17 @@ const root = self.registration.scope;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    await cache.addAll(files.map(file => new Request(new URL(file, root), {cache:'reload'})));
+    // İki ekran için gerekli HTML, JS ve CSS dosyalarını sakla.
+    // Expo'nun isteğe bağlı görselleri kurulumu engellemesin.
+    const core = files.filter(file => /\.(js|css)$/i.test(file));
+    const urls = [root, ...core.map(file => new URL(file, root).href)];
+    await Promise.all(urls.map(async url => {
+      const response = await fetch(url, {cache: 'reload'});
+      if (!response.ok) throw new Error('Önbelleğe alınamadı ' + response.status + ' ' + url);
+      await cache.put(url, response);
+    }));
+    await Promise.allSettled(['manifest.json', 'icon-192.png', 'icon-512.png', 'favicon.ico']
+      .map(file => cache.add(new URL(file, root).href)));
     await self.skipWaiting();
   })());
 });
@@ -25,7 +35,7 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(cacheName);
     const path = request.url.slice(root.length).split('?')[0];
     const page = request.mode === 'navigate' && ['', 'index.html','explore','explore/','explore.html'].includes(path);
-    const hit = await cache.match(page ? root+'index.html' : request, {ignoreSearch:true});
+    const hit = await cache.match(page ? root : request, {ignoreSearch:true});
     return hit || fetch(request);
   })());
 });

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<dersler>
+
+    <ders id="1">
+        <ad>Web Tabanlı Programlama</ad>
+        <kredi>4</kredi>
+    </ders>
+
+    <ders id="2">
+        <ad>Öğretim Tasarımı</ad>
+        <kredi>4</kredi>
+    </ders>
+
+    <ders id="3">
+        <ad>Mobil Programlama</ad>
+        <kredi>3</kredi>
+    </ders>
+
+    <ders id="4">
+        <ad>Veritabanı Yönetimi</ad>
+        <kredi>3</kredi>
+    </ders>
+
+</dersler>

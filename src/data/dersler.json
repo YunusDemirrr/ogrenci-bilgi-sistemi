@@ -1,0 +1,22 @@
+[
+  {
+    "ad": "Web Tabanlı Programlama",
+    "kredi": 4,
+    "id": "1"
+  },
+  {
+    "ad": "Öğretim Tasarımı",
+    "kredi": 4,
+    "id": "2"
+  },
+  {
+    "ad": "Mobil Programlama",
+    "kredi": 3,
+    "id": "3"
+  },
+  {
+    "ad": "Veritabanı Yönetimi",
+    "kredi": 3,
+    "id": "4"
+  }
+]
